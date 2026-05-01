@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RozgarSahay – Contact</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --primary:#2563eb;
+  --dark:#0f172a;
+  --text:#1e293b;
+  --muted:#64748b;
+  --light:#f8fafc;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system;
+  background:linear-gradient(180deg,#f8fafc 0%,#eef2ff 100%);
+  color:var(--text);
+}
+
+/* ===== NAVBAR ===== */
+
+nav{
+  background:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 60px;
+  box-shadow:0 2px 20px rgba(0,0,0,.05);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo{
+  font-size:20px;
+  font-weight:700;
+  color:var(--dark);
+}
+
+.nav-links{
+  display:flex;
+  gap:30px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:var(--muted);
+  font-size:14px;
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+  color:var(--primary);
+}
+
+.menu-toggle{
+  display:none;
+  font-size:24px;
+  cursor:pointer;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+  text-align:center;
+  padding:80px 20px 40px;
+}
+
+.hero h1{
+  font-size:42px;
+  margin-bottom:15px;
+  font-weight:700;
+}
+
+.hero p{
+  font-size:18px;
+  color:var(--muted);
+  max-width:700px;
+  margin:auto;
+}
+
+/* ===== MAIN SECTION ===== */
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 20px 100px;
+}
+
+.contact-box{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:60px;
+  background:white;
+  padding:60px;
+  border-radius:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,.08);
+}
+
+/* LEFT INFO */
+
+.contact-info h3{
+  margin-bottom:30px;
+  font-size:22px;
+}
+
+.info-item{
+  margin-bottom:30px;
+}
+
+.info-item h4{
+  font-size:13px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:8px;
+}
+
+.info-item p{
+  margin:0;
+  font-size:16px;
+  font-weight:500;
+}
+
+/* RIGHT FORM */
+
+form input,
+form textarea{
+  width:100%;
+  padding:16px;
+  margin-bottom:18px;
+  border-radius:10px;
+  border:1px solid #e2e8f0;
+  font-size:14px;
+  transition:.3s;
+}
+
+form input:focus,
+form textarea:focus{
+  border-color:var(--primary);
+  outline:none;
+  box-shadow:0 0 0 3px rgba(37,99,235,.1);
+}
+
+form button{
+  width:100%;
+  padding:16px;
+  border:none;
+  border-radius:10px;
+  background:var(--primary);
+  color:white;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+
+form button:hover{
+  background:#1d4ed8;
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:900px){
+
+  nav{
+    padding:15px 20px;
+  }
+
+  .nav-links{
+    position:absolute;
+    top:65px;
+    right:20px;
+    background:white;
+    flex-direction:column;
+    width:220px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+    display:none;
+  }
+
+  .nav-links.show{
+    display:flex;
+  }
+
+  .menu-toggle{
+    display:block;
+  }
+
+  .contact-box{
+    grid-template-columns:1fr;
+    padding:40px 25px;
+  }
+
+  .hero h1{
+    font-size:32px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">RozgarSahay</div>
+
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+  <div class="nav-links" id="navLinks">
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="hire-worker.html">Hire Worker</a>
+    <a href="find-job.html">Find Job</a>
+    <a href="login.html">Login</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>Let’s Talk</h1>
+  <p>Have a question about RozgarSahay? We’re here to help you with hiring, job searching, or anything else.</p>
+</div>
+
+<div class="container">
+  <div class="contact-box">
+
+    <div class="contact-info">
+      <h3>Contact Information</h3>
+
+      <div class="info-item">
+        <h4>Email</h4>
+        <p>rozgarsahay1@gmail.com</p>
+      </div>
+
+      <div class="info-item">
+        <h4>Phone</h4>
+        <p>+91 9006663697</p>
+      </div>
+
+      <div class="info-item">
+        <h4>Location</h4>
+        <p>India</p>
+      </div>
+    </div>
+
+    <div>
+      <form>
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Your Email">
+        <textarea rows="5" placeholder="Your Message"></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById("navLinks").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Find Job – RozgarSahay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:system-ui,-apple-system;
+}
+
+body{
+  background:#050b1e;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* ===== Floating Background ===== */
+
+body::before{
+  content:"";
+  position:fixed;
+  width:200%;
+  height:200%;
+  background:
+  radial-gradient(circle at 20% 30%, #4f46e5 0%, transparent 40%),
+  radial-gradient(circle at 80% 70%, #9333ea 0%, transparent 40%);
+  animation:floatBg 15s infinite alternate ease-in-out;
+  z-index:-1;
+}
+
+@keyframes floatBg{
+  0%{transform:translate(0,0);}
+  100%{transform:translate(-50px,-80px);}
+}
+
+/* ===== NAVBAR ===== */
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 20px;
+  background:rgba(10,15,43,.9);
+  backdrop-filter:blur(10px);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+nav h2{
+  font-size:18px;
+}
+
+.nav-links{
+  display:none;
+}
+
+.nav-links a{
+  margin-left:20px;
+  color:#c7d2fe;
+  text-decoration:none;
+}
+
+.menu-btn{
+  font-size:26px;
+  cursor:pointer;
+}
+
+/* ===== SIDE MENU ===== */
+
+.side-menu{
+  position:fixed;
+  top:0;
+  right:-260px;
+  width:240px;
+  height:100%;
+  background:#0a0f2b;
+  padding:70px 25px;
+  transition:.4s;
+  z-index:2000;
+}
+
+.side-menu.active{
+  right:0;
+}
+
+.side-menu a{
+  display:block;
+  margin-bottom:25px;
+  color:#c7d2fe;
+  text-decoration:none;
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  backdrop-filter:blur(4px);
+  opacity:0;
+  pointer-events:none;
+  transition:.4s;
+}
+
+.overlay.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* ===== MAIN SECTION ===== */
+
+section{
+  padding:60px 20px;
+  max-width:1100px;
+  margin:auto;
+}
+
+h1{
+  font-size:26px;
+  margin-bottom:25px;
+}
+
+/* ===== SEARCH BAR ===== */
+
+.search-bar{
+  margin-bottom:30px;
+}
+
+.search-bar input{
+  width:100%;
+  padding:12px 15px;
+  border-radius:25px;
+  border:none;
+  outline:none;
+  background:rgba(255,255,255,.1);
+  color:white;
+}
+
+/* ===== JOB GRID ===== */
+
+.jobs{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:20px;
+}
+
+.job{
+  background:rgba(255,255,255,.08);
+  padding:18px;
+  border-radius:15px;
+  backdrop-filter:blur(10px);
+  transition:.4s;
+}
+
+.job:hover{
+  transform:translateY(-6px);
+  background:rgba(255,255,255,.15);
+}
+
+.job h3{
+  margin-bottom:8px;
+  font-size:17px;
+}
+
+.job p{
+  font-size:13px;
+  color:#c7d2fe;
+  margin-bottom:5px;
+}
+
+.badge{
+  display:inline-block;
+  background:#4f46e5;
+  padding:5px 10px;
+  border-radius:15px;
+  font-size:11px;
+  margin-right:5px;
+  margin-top:6px;
+}
+
+.job button{
+  margin-top:12px;
+  padding:8px 14px;
+  border:none;
+  border-radius:10px;
+  background:#4f46e5;
+  color:white;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.job button:hover{
+  background:#7c3aed;
+}
+
+/* ===== DESKTOP ===== */
+
+@media(min-width:768px){
+
+  .menu-btn{
+    display:none;
+  }
+
+  .nav-links{
+    display:block;
+  }
+
+  .jobs{
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h2>RozgarSahay</h2>
+
+  <div class="nav-links">
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="hire-worker.html">Hire Worker</a>
+    <a href="login.html">Login</a>
+  </div>
+
+  <div class="menu-btn" onclick="openMenu()">☰</div>
+</nav>
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<div class="side-menu" id="menu">
+  <a href="home.html" onclick="closeMenu()">Home</a>
+  <a href="about.html" onclick="closeMenu()">About</a>
+  <a href="contact.html" onclick="closeMenu()">Contact</a>
+  <a href="hire-worker.html" onclick="closeMenu()">Hire Worker</a>
+  <a href="login.html" onclick="closeMenu()">Login</a>
+</div>
+
+<section>
+
+  <h1>Available Jobs</h1>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search by job title or location...">
+  </div>
+
+  <div id="jobsContainer" class="jobs"></div>
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="find-job.js"></script>
+
+<script>
+
+/* Menu */
+function openMenu(){
+  document.getElementById("menu").classList.add("active");
+  document.getElementById("overlay").classList.add("active");
+}
+
+function closeMenu(){
+  document.getElementById("menu").classList.remove("active");
+  document.getElementById("overlay").classList.remove("active");
+}
+
+/* Simple Search Filter */
+document.getElementById("searchInput").addEventListener("input", function () {
+  const value = this.value.toLowerCase();
+  const jobs = document.querySelectorAll(".job");
+
+  jobs.forEach(job => {
+    if (job.innerText.toLowerCase().includes(value)) {
+      job.style.display = "";
+    } else {
+      job.style.display = "none";
+    }
+  });
+});
+
+</script>
+
+</body>
+</html>

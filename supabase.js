@@ -1,0 +1,4 @@
+const supabaseUrl = "https://fnxoinewckevhfmrfpug.supabase.co";
+const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZueG9pbmV3Y2tldmhmbXJmcHVnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA1NjM2NDcsImV4cCI6MjA4NjEzOTY0N30.dURadtoCBu2Fgs1L_mw5CRuV2uGGYFhVpxkWdrQOSdg";
+
+const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);

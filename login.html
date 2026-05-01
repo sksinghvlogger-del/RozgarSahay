@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login – RozgarSahay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',system-ui;
+}
+
+body{
+  background:#050b1e;
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  position:relative;
+}
+
+/* Floating Background */
+body::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle at 20% 30%, #4f46e5 0%, transparent 40%),
+             radial-gradient(circle at 80% 70%, #9333ea 0%, transparent 40%);
+  animation:floatBg 12s infinite alternate ease-in-out;
+  z-index:-1;
+}
+
+@keyframes floatBg{
+  0%{transform:translate(0,0);}
+  100%{transform:translate(-60px,-80px);}
+}
+
+.container{
+  width:100%;
+  max-width:420px;
+  background:rgba(255,255,255,.08);
+  padding:40px;
+  border-radius:22px;
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.15);
+  animation:fadeIn 1s ease forwards;
+  transform:translateY(40px);
+  opacity:0;
+}
+.password-wrapper{
+  position:relative;
+  width:100%;
+}
+
+.password-wrapper input{
+  width:100%;
+  padding:12px 45px 12px 12px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+}
+
+.toggle-password{
+  position:absolute;
+  right:15px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+  font-size:16px;
+  opacity:0.7;
+  transition:0.3s;
+}
+
+.toggle-password:hover{
+  opacity:1;
+}
+@keyframes fadeIn{
+  to{
+    transform:translateY(0);
+    opacity:1;
+  }
+}
+
+h1{
+  text-align:center;
+  margin-bottom:10px;
+}
+
+p{
+  text-align:center;
+  color:#c7d2fe;
+  font-size:14px;
+  margin-bottom:30px;
+}
+
+input,select{
+  width:100%;
+  padding:14px;
+  border-radius:14px;
+  border:none;
+  margin-bottom:15px;
+  font-size:15px;
+  transition:0.3s;
+}
+
+input:focus,select:focus{
+  outline:none;
+  box-shadow:0 0 0 2px #6366f1;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border-radius:16px;
+  border:none;
+  background:linear-gradient(45deg,#e54646,#9333ea);
+  color:#fff;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.4s;
+}
+
+button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 25px rgba(147,51,234,.5);
+}
+
+.alt{
+  text-align:center;
+  margin-top:20px;
+  font-size:14px;
+  color:#9ca3af;
+}
+
+.alt a{
+  color:#a5b4fc;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.form-message{
+  margin-top:15px;
+  font-size:14px;
+  font-weight:500;
+  min-height:20px;
+}
+
+.form-message.error{ color:#f87171; }
+.form-message.success{ color:#4ade80; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Welcome Back</h1>
+  <p>Login to continue using RozgarSahay</p>
+
+  <form>
+    <select id="role" required>
+      <option value="">Login as</option>
+      <option value="employer">Employer (Hire Worker)</option>
+      <option value="worker">Worker (Find Job)</option>
+    </select>
+
+    <input type="email" id="email" placeholder="Email">
+    <div class="password-wrapper">
+  <input type="password" id="password" placeholder="Password">
+  <span class="toggle-password" onclick="togglePassword()">👁</span>
+</div>
+    <button type="button" id="loginBtn">Login</button>
+    <div id="loginMessage" class="form-message"></div>
+
+    <div style="text-align:center; margin-top:10px;">
+      <a href="#" id="forgotPassword" style="color:#a5b4fc;">Forgot Password?</a>
+    </div>
+  </form>
+
+  <div class="alt">
+    New here? <a href="signup.html">Create Account</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="login.js"></script>
+<script>
+console.log("Login system loaded");
+
+document.getElementById("loginBtn").addEventListener("click", async () => {
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const role = document.getElementById("role").value;
+  const message = document.getElementById("loginMessage");
+
+  message.textContent = "";
+  message.className = "form-message";
+
+  if(!email || !password || !role){
+    message.textContent = "All fields are required";
+    message.classList.add("error");
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if(error){
+    message.textContent = error.message;
+    message.classList.add("error");
+    return;
+  }
+
+  message.textContent = "Login successful!";
+  message.classList.add("success");
+
+  setTimeout(()=>{
+    if(role === "employer"){
+      window.location.href = "hire-worker.html";
+    }else{
+      window.location.href = "find-job.html";
+    }
+  },1000);
+
+});
+
+/* Forgot Password */
+document.getElementById("forgotPassword").addEventListener("click", async () => {
+
+  const email = document.getElementById("email").value;
+
+  if(!email){
+    alert("Please enter your email first");
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+
+  if(error){
+    alert("Error sending reset email");
+  }else{
+    alert("Password reset email sent! Check your inbox.");
+  }
+
+});
+</script>
+
+</body>
+</html>

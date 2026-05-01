@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RozgarSahay – How It Works</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{background:#050b1e;color:#fff;font-family:'Segoe UI',system-ui,-apple-system;margin:0;padding:0;}
+nav{display:flex;justify-content:space-between;padding:22px 60px;align-items:center;}
+nav a{color:#fff;margin-left:25px;text-decoration:none;font-weight:500;}
+nav a:hover{color:#60a5fa;}
+section{padding:90px 80px;}
+h2{font-size:36px;margin-bottom:20px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px;margin-top:40px;}
+.box{background:rgba(255,255,255,.08);padding:28px;border-radius:18px;}
+</style>
+</head>
+<body>
+<nav>
+<h2>RozgarSahay</h2>
+<div>
+<a href="home.html">Home</a>
+<a href="about.html">About</a>
+<a href="why-us.html">Why Us</a>
+<a href="contact.html">Contact</a>
+<a href="login.html" class="login-btn">Login</a>
+
+</div>
+</nav>
+<section style="position:relative; padding:120px 60px; background:#0a0f2b; overflow:hidden;">
+  <!-- Floating blobs -->
+  <div style="position:absolute; width:280px; height:280px; background:radial-gradient(circle,#4ade80,transparent 70%); filter:blur(90px); top:-60px; left:-60px; z-index:0; animation:blobMove3 14s infinite alternate;"></div>
+  <div style="position:absolute; width:250px; height:250px; background:radial-gradient(circle,#f472b6,transparent 70%); filter:blur(80px); bottom:-50px; right:-50px; z-index:0; animation:blobMove4 16s infinite alternate;"></div>
+
+  <h2 style="font-size:42px; margin-bottom:20px; position:relative; z-index:1; text-align:center;">How It Works</h2>
+  <p style="color:#c7d2fe; font-size:18px; max-width:900px; margin:auto; text-align:center; line-height:1.7; position:relative; z-index:1;">
+    RozgarSahay makes hiring and finding work simple and transparent. Just follow these easy steps:
+  </p>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:30px; margin-top:60px; position:relative; z-index:1;">
+
+    <div style="background:rgba(255,255,255,.08); padding:30px; border-radius:20px; text-align:center; transition:.3s; cursor:pointer; backdrop-filter:blur(10px);">
+      <div style="font-size:40px; color:#4ade80; margin-bottom:15px;">📝</div>
+      <h3 style="margin-bottom:12px;">Step 1: Post Job</h3>
+      <p style="color:#c7d2fe; font-size:15px;">Shop owners create job posts with working hours, holidays & payment details.</p>
+    </div>
+
+    <div style="background:rgba(255,255,255,.08); padding:30px; border-radius:20px; text-align:center; transition:.3s; cursor:pointer; backdrop-filter:blur(10px);">
+      <div style="font-size:40px; color:#f472b6; margin-bottom:15px;">🔍</div>
+      <h3 style="margin-bottom:12px;">Step 2: Browse Jobs</h3>
+      <p style="color:#c7d2fe; font-size:15px;">Workers explore nearby jobs that match their skills and schedule.</p>
+    </div>
+
+    <div style="background:rgba(255,255,255,.08); padding:30px; border-radius:20px; text-align:center; transition:.3s; cursor:pointer; backdrop-filter:blur(10px);">
+      <div style="font-size:40px; color:#60a5fa; margin-bottom:15px;">📞</div>
+      <h3 style="margin-bottom:12px;">Step 3: Direct Contact</h3>
+      <p style="color:#c7d2fe; font-size:15px;">Connect directly with workers or shop owners — no agents involved.</p>
+    </div>
+
+    <div style="background:rgba(255,255,255,.08); padding:30px; border-radius:20px; text-align:center; transition:.3s; cursor:pointer; backdrop-filter:blur(10px);">
+      <div style="font-size:40px; color:#fbbf24; margin-bottom:15px;">✅</div>
+      <h3 style="margin-bottom:12px;">Step 4: Hire & Work</h3>
+      <p style="color:#c7d2fe; font-size:15px;">Finalize the job and start working with transparent terms and schedules.</p>
+    </div>
+
+  </div>
+</section>
+
+<style>
+@keyframes blobMove3{
+  0%{transform:translate(0,0);}
+  50%{transform:translate(40px,20px);}
+  100%{transform:translate(0,0);}
+}
+@keyframes blobMove4{
+  0%{transform:translate(0,0);}
+  50%{transform:translate(-30px,15px);}
+  100%{transform:translate(0,0);}
+}
+
+/* Hover animation for cards */
+section div[style*="cursor:pointer"]:hover{
+  transform:translateY(-8px) scale(1.03);
+  background:rgba(255,255,255,.15);
+}
+</style>
+
+<script>
+/* Subtle parallax for blobs with mouse movement */
+const blob3 = document.querySelectorAll('div[style*="blobMove3"]')[0];
+const blob4 = document.querySelectorAll('div[style*="blobMove4"]')[0];
+
+document.addEventListener("mousemove",(e)=>{
+  const x=(window.innerWidth/2 - e.clientX)/40;
+  const y=(window.innerHeight/2 - e.clientY)/40;
+  blob3.style.transform=`translate(${x}px,${y}px)`;
+  blob4.style.transform=`translate(${-x}px,${-y}px)`;
+});
+</script>
+
+</body>
+</html>

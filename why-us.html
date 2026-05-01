@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RozgarSahay – Why Us</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{background:#050b1e;color:#fff;font-family:'Segoe UI',system-ui,-apple-system;margin:0;padding:0;}
+nav{display:flex;justify-content:space-between;padding:22px 60px;align-items:center;}
+nav a{color:#fff;margin-left:25px;text-decoration:none;font-weight:500;}
+nav a:hover{color:#60a5fa;}
+section{padding:90px 80px;}
+h2{font-size:36px;margin-bottom:20px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px;margin-top:40px;}
+.box{background:rgba(255,255,255,.08);padding:28px;border-radius:18px;}
+</style>
+</head>
+<body>
+<nav>
+<h2>RozgarSahay</h2>
+<div>
+<a href="home.html">Home</a>
+<a href="about.html">About</a>
+<a href="how-it-works.html">How It Works</a>
+<a href="contact.html">Contact</a>
+<a href="login.html" class="login-btn">Login</a>
+
+</div>
+</nav>
+<section style="position:relative; padding:120px 60px; background:#0a0f2b; overflow:hidden;">
+  <!-- Floating gradient blobs -->
+  <div style="position:absolute; width:300px; height:300px; background:radial-gradient(circle,#facc15,transparent 70%); filter:blur(100px); top:-80px; left:-80px; z-index:0; animation:blobMove5 15s infinite alternate;"></div>
+  <div style="position:absolute; width:250px; height:250px; background:radial-gradient(circle,#34d399,transparent 70%); filter:blur(90px); bottom:-60px; right:-60px; z-index:0; animation:blobMove6 12s infinite alternate;"></div>
+
+  <h2 style="font-size:42px; margin-bottom:20px; position:relative; z-index:1; text-align:center;">Why Choose RozgarSahay</h2>
+  <p style="color:#c7d2fe; font-size:18px; max-width:900px; margin:auto; text-align:center; line-height:1.7; position:relative; z-index:1;">
+    RozgarSahay simplifies hiring and work opportunities by offering a trusted, transparent, and local-first platform.
+  </p>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:30px; margin-top:60px; position:relative; z-index:1;">
+    
+    <div style="background:rgba(255,255,255,.08); padding:30px; border-radius:20px; text-align:center; transition:.3s; cursor:pointer; backdrop-filter:blur(10px);">
+      <div style="font-size:40px; color:#facc15; margin-bottom:15px;">🚫</div>
+      <h3>No Agents</h3>
+      <p style="color:#c7d2fe; font-size:15px;">Connect directly without intermediaries or commissions.</p>
+    </div>
+
+    <div style="background:rgba(255,255,255,.08); padding:30px; border-radius:20px; text-align:center; transition:.3s; cursor:pointer; backdrop-filter:blur(10px);">
+      <div style="font-size:40px; color:#34d399; margin-bottom:15px;">🔒</div>
+      <h3>Trusted Local Jobs</h3>
+      <p style="color:#c7d2fe; font-size:15px;">Verified helpers and shops in your area for peace of mind.</p>
+    </div>
+
+    <div style="background:rgba(255,255,255,.08); padding:30px; border-radius:20px; text-align:center; transition:.3s; cursor:pointer; backdrop-filter:blur(10px);">
+      <div style="font-size:40px; color:#60a5fa; margin-bottom:15px;">⚡</div>
+      <h3>Fast & Simple</h3>
+      <p style="color:#c7d2fe; font-size:15px;">Post jobs and find work in minutes with our intuitive platform.</p>
+    </div>
+
+    <div style="background:rgba(255,255,255,.08); padding:30px; border-radius:20px; text-align:center; transition:.3s; cursor:pointer; backdrop-filter:blur(10px);">
+      <div style="font-size:40px; color:#f472b6; margin-bottom:15px;">📱</div>
+      <h3>Mobile Friendly</h3>
+      <p style="color:#c7d2fe; font-size:15px;">Access jobs and post work on any device, anywhere.</p>
+    </div>
+
+  </div>
+</section>
+
+<style>
+@keyframes blobMove5{
+  0%{transform:translate(0,0);}
+  50%{transform:translate(50px,30px);}
+  100%{transform:translate(0,0);}
+}
+@keyframes blobMove6{
+  0%{transform:translate(0,0);}
+  50%{transform:translate(-40px,20px);}
+  100%{transform:translate(0,0);}
+}
+
+/* Hover animation for cards */
+section div[style*="cursor:pointer"]:hover{
+  transform:translateY(-8px) scale(1.03);
+  background:rgba(255,255,255,.15);
+}
+</style>
+
+<script>
+const blob5 = document.querySelectorAll('div[style*="blobMove5"]')[0];
+const blob6 = document.querySelectorAll('div[style*="blobMove6"]')[0];
+document.addEventListener("mousemove",(e)=>{
+  const x=(window.innerWidth/2 - e.clientX)/40;
+  const y=(window.innerHeight/2 - e.clientY)/40;
+  blob5.style.transform=`translate(${x}px,${y}px)`;
+  blob6.style.transform=`translate(${-x}px,${-y}px)`;
+});
+</script>
+
+</body>
+</html>
